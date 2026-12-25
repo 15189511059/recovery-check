@@ -8,6 +8,9 @@ on:
 jobs:
   build:
     runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: RecoveryCheck
     steps:
       - uses: actions/checkout@v4
 
@@ -53,4 +56,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: RecoveryCheck-ipa
-          path: RecoveryCheck.ipa
+          path: RecoveryCheck/RecoveryCheck.ipa
