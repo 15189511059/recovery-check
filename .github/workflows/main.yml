@@ -35,16 +35,6 @@ jobs:
             DEVELOPMENT_TEAM="" \
             build 2>&1 | tail -n 80
 
-      - name: Ad-hoc sign with HealthKit entitlement
-        run: |
-          APP="build/Release-iphoneos/RecoveryCheck.app"
-          ls -la "$APP"
-          codesign --force --sign - --entitlements Support/RecoveryCheck.entitlements "$APP"
-          echo "--- entitlements ---"
-          codesign -d --entitlements - "$APP" || true
-          echo "--- signature ---"
-          codesign -dv "$APP" || true
-
       - name: Package IPA
         run: |
           mkdir -p Payload
