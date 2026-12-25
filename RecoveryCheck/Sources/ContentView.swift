@@ -1,8 +1,10 @@
 import SwiftUI
 import UIKit
+import UniformTypeIdentifiers
 
 struct ContentView: View {
     @StateObject private var store = HealthStore()
+    @State private var showImporter = false
 
     var body: some View {
         ZStack {
@@ -27,8 +29,7 @@ struct ContentView: View {
                         }
                         footer
                     } else {
-                        ProgressView("正在读取健康数据…")
-                            .padding(.top, 140)
+                        emptyState
                     }
                 }
                 .padding(.horizontal, 16)
@@ -38,6 +39,44 @@ struct ContentView: View {
             .refreshable { await store.refresh() }
         }
         .task { await store.start() }
+        .fileImporter(
+            isPresented: $showImporter,
+            allowedContentTypes: [.json],
+            allowsMultipleSelection: false
+        ) { result in
+            if case .success(let urls) = result, let url = urls.first {
+                Task { await store.importFile(url) }
+            }
+        }
+        .onOpenURL { url in
+            Task { await store.importFile(url) }
+        }
+    }
+
+    private var emptyState: some View {
+        VStack(spacing: 16) {
+            Image(systemName: "heart.text.square")
+                .font(.system(size: 44))
+                .foregroundStyle(.teal)
+                .padding(.top, 90)
+            Text("还没有健康数据")
+                .font(.title3.bold())
+            Text("用 iPhone 快捷指令导出健康数据后\n把文件存到“恢复力”App 里\n或点下方按钮导入")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+            Button {
+                showImporter = true
+            } label: {
+                Text("选择 health.json 导入")
+                    .font(.subheadline.weight(.semibold))
+                    .padding(.horizontal, 22)
+                    .frame(height: 44)
+                    .glassPill()
+            }
+            .buttonStyle(.plain)
+        }
+        .frame(maxWidth: .infinity)
     }
 
     // MARK: - 顶栏
