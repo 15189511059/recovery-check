@@ -23,7 +23,6 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.example.recoverycheck
         PRODUCT_NAME: RecoveryCheck
         INFOPLIST_FILE: Support/Info.plist
-        CODE_SIGN_ENTITLEMENTS: Support/RecoveryCheck.entitlements
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         GENERATE_INFOPLIST_FILE: NO
         CODE_SIGN_STYLE: Manual
