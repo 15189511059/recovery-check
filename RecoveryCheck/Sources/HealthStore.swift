@@ -69,7 +69,7 @@ final class HealthStore: ObservableObject {
 
         let rateUnit = HKUnit.count().unitDivided(by: .minute())
         let vo2Unit = HKUnit.literUnit(with: .milli)
-            .unitDivided(by: HKUnit.gramUnit(with: .kilo).unitMultiplied(by: .minuteUnit()))
+            .unitDivided(by: HKUnit.gramUnit(with: .kilo).unitMultiplied(by: .minute()))
 
         async let rhr = dailyAverage(.restingHeartRate, unit: rateUnit, from: first, to: now)
         async let hrv = dailyAverage(.heartRateVariabilitySDNN, unit: HKUnit.secondUnit(with: .milli), from: first, to: now)
